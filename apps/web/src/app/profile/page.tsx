@@ -9,7 +9,7 @@ import {
 import { apiFetch } from "@/lib/api-client";
 import { useAuth } from "@/context/auth-context";
 
-type Visibility = "PUBLIC" | "PRIVATE";
+type Visibility = "PUBLIC" | "UNLISTED" | "PRIVATE";
 type Profile = {
   id: string;
   userId: string;
@@ -69,9 +69,18 @@ function toForm(profile: Profile): ProfileForm {
     visibility: profile.visibility ?? "PUBLIC",
   };
 }
-
 function splitList(value: string): string[] {
   return [...new Set(value.split(",").map((item) => item.trim()).filter(Boolean))];
+}
+function visibilityLabel(visibility: Visibility): string {
+  switch (visibility) {
+    case "PUBLIC":
+      return "Public";
+    case "UNLISTED":
+      return "Unlisted";
+    case "PRIVATE":
+      return "Private";
+  }
 }
 
 function errorMessage(payload: unknown, fallback: string): string {
@@ -279,7 +288,9 @@ export default function ProfilePage() {
             <form className="profile-form" onSubmit={saveProfile}>
               <div className="profile-form-heading">
                 <div><span className="eyebrow">PROFILE SETTINGS</span><h2>Make it yours.</h2><p className="muted">Tell fellow travellers a little about you.</p></div>
-                <span className="profile-private-note"><Globe2 size={14} /> {form.visibility === "PUBLIC" ? "Public profile" : "Private profile"}</span>
+                <span className="profile-private-note">
+  <Globe2 size={14} /> {visibilityLabel(form.visibility)} profile
+</span>
               </div>
 
               <div className="profile-form-grid">
@@ -299,13 +310,30 @@ export default function ProfilePage() {
                 <label>Maximum travel budget (₹)<input type="number" min="0" step="1" value={form.budgetMax} onChange={(e) => updateField("budgetMax", e.target.value)} placeholder="e.g. 25000" /></label>
                 <label className="profile-field-wide">Languages <input value={form.languages} onChange={(e) => updateField("languages", e.target.value)} placeholder="English, Hindi (separate with commas)" /><small>Separate each language with a comma.</small></label>
                 <label className="profile-field-wide">Travel interests <input value={form.interests} onChange={(e) => updateField("interests", e.target.value)} placeholder="Mountains, Photography, Culture" /><small>Separate each interest with a comma.</small></label>
-                <label className="profile-field-wide">Profile visibility
-                  <select value={form.visibility} onChange={(e) => updateField("visibility", e.target.value as Visibility)}>
-                    <option value="PUBLIC">Public — discoverable by other travellers</option>
-                    <option value="PRIVATE">Private — keep my profile private</option>
-                  </select>
-                  <small>Public profile discovery will be implemented in a later milestone.</small>
-                </label>
+                <label className="profile-field-wide">
+  Profile visibility
+  <select
+    value={form.visibility}
+    onChange={(e) =>
+      updateField("visibility", e.target.value as Visibility)
+    }
+  >
+    <option value="PUBLIC">
+      Public — discoverable by other travellers
+    </option>
+    <option value="UNLISTED">
+      Unlisted — accessible through your profile link only
+    </option>
+    <option value="PRIVATE">
+      Private — only you can access your profile
+    </option>
+  </select>
+  <small>
+    Public profiles can appear in traveller discovery. Unlisted profiles
+    are accessible by direct link but hidden from discovery. Private
+    profiles are inaccessible to other travellers.
+  </small>
+</label>
               </div>
               <div className="profile-form-footer">
                 <span className="muted">Your email address is not editable here.</span>
@@ -323,7 +351,9 @@ export default function ProfilePage() {
               <div className="profile-detail-row">
                 <span><MapPin size={15} /> {location || "Add your home city"}</span>
                 <span><Plane size={15} /> {profile.travelStyle || "Your travel style will appear here"}</span>
-                <span><Globe2 size={15} /> {profile.visibility === "PRIVATE" ? "Private profile" : "Public profile"}</span>
+                <span>
+  <Globe2 size={15} /> {visibilityLabel(profile.visibility)} profile
+</span>
               </div>
               <div className="profile-stats">
                 <span><strong>0</strong> Trips</span><span><strong>0</strong> Places</span><span><strong>0</strong> Connections</span>

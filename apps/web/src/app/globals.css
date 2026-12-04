@@ -458,3 +458,336 @@ body{background:var(--paper);color:var(--ink);font-size:14px;letter-spacing:-.01
   .profile-onboarding-card { align-items: flex-start; flex-direction: column; padding: 21px; }
   .profile-onboarding-action { align-items: flex-start; }
 }
+
+/* ── Stage 5.5: Public traveller profiles ── */
+
+.public-profile-page {
+  gap: 36px;
+}
+
+.public-profile-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 70px 20px;
+  color: #718077;
+  font-size: 13px;
+}
+
+.public-profile-avatar {
+  width: 86px;
+  height: 86px;
+  margin-top: -43px;
+  position: relative;
+  z-index: 1;
+  border: 5px solid white;
+  border-radius: 50%;
+  background: #e5ede5;
+  color: var(--green);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.public-profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.public-profile-label {
+  margin-top: 17px;
+}
+
+.public-profile-section {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.public-profile-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 15px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.public-profile-section h3 svg {
+  color: #718579;
+}
+
+.public-profile-section .person-tags {
+  gap: 9px;
+}
+
+.public-profile-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  color: #89948c;
+  font-size: 11px;
+}
+
+.public-profile-footer .text-link svg {
+  transform: rotate(180deg);
+}
+
+@media(max-width:520px) {
+  .public-profile-avatar {
+    width: 74px;
+    height: 74px;
+    margin-top: -37px;
+  }
+
+  .public-profile-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+/* Traveller discovery */
+.connect-filter-panel {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: end;
+}
+
+.connect-filter-panel > div {
+  min-width: 0;
+}
+
+.connect-filter-panel label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.connect-filter-panel input,
+.connect-filter-panel select {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.connect-filter-panel input:focus,
+.connect-filter-panel select:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(32, 63, 50, 0.08);
+}
+
+.connect-input-wrap {
+  position: relative;
+}
+
+.connect-input-wrap > svg {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  color: var(--muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.connect-input-wrap input {
+  padding-left: 36px;
+}
+
+.connect-field-hint {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.connect-filter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.connect-clear-button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.connect-clear-button:hover {
+  color: var(--ink);
+}
+
+.connect-results-heading {
+  margin-top: 8px;
+}
+
+.connect-person-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.connect-person-cover {
+  min-height: 112px;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(255,255,255,.48), transparent 30%),
+    linear-gradient(135deg, #e7eee7, #d7e2d8);
+}
+
+.connect-person-avatar {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--green2);
+  color: var(--green);
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.connect-person-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.connect-location {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 10px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.connect-location svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+}
+
+.connect-languages {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.connect-person-bottom {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.connect-person-bottom .button {
+  font-size: 11px;
+}
+
+.connect-person-bottom button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.connect-state {
+  display: flex;
+  min-height: 190px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--muted);
+  text-align: center;
+}
+
+.connect-state h3,
+.connect-state p {
+  margin: 0;
+}
+
+.connect-state h3 {
+  color: var(--ink);
+}
+
+.connect-error {
+  color: #a33d32;
+}
+
+.connect-spinner {
+  animation: connect-spin 1s linear infinite;
+}
+
+@keyframes connect-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.connect-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 24px 0 8px;
+}
+
+.connect-pagination > span {
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.connect-pagination button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 760px) {
+  .connect-filter-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .connect-filter-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .connect-filter-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .connect-filter-actions .button {
+    justify-content: center;
+  }
+
+  .connect-pagination {
+    gap: 10px;
+  }
+
+  .connect-pagination .button {
+    padding: 9px 11px;
+    font-size: 11px;
+  }
+}

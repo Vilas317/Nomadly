@@ -17,6 +17,6 @@ import { AuthEmailService } from "./services/email.service";
     RedisRateLimitService,
     AuthEmailService,
   ],
-  exports: [JwtAuthGuard],
+  exports: [JwtAuthGuard, JwtModule],
 })
 export class AuthModule {}

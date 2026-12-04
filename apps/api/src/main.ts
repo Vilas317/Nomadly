@@ -1,7 +1,16 @@
+
+import { config } from "dotenv";
+import { resolve } from "path";
 import { ValidationPipe } from "@nestjs/common";
 import { NestFactory } from "@nestjs/core";
 import cookieParser = require("cookie-parser");
 import { AppModule } from "./app.module";
+
+// Load the API's environment file before NestJS initializes providers.
+config({
+  path: resolve(__dirname, "../.env"),
+  override: true,
+});
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
